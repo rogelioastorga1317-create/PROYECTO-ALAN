@@ -1,0 +1,58 @@
+<div class="weather-container">
+
+  <!-- PANEL COORDENADAS -->
+  <div class="coords-bar">
+
+    <div class="coords-title">
+      Coordenadas del clima
+    </div>
+
+    <div class="coords-controls">
+
+      <input
+        type="number"
+        [(ngModel)]="latitude"
+        placeholder="Latitud">
+
+      <input
+        type="number"
+        [(ngModel)]="longitude"
+        placeholder="Longitud">
+
+      <button (click)="getWeather()">
+        Consultar
+      </button>
+
+    </div>
+
+  </div>
+
+
+  <!-- LOADING -->
+  <div *ngIf="loading" class="loading">
+    Cargando clima...
+  </div>
+
+
+  <!-- CARDS DEL CLIMA -->
+ <!-- CARDS DEL CLIMA -->
+<div class="weather-grid">
+
+  <div
+    class="weather-card"
+    *ngFor="let weather of hourlyData"
+    [ngClass]="getTempClass(weather.temperature)">
+
+    <div class="hour">
+      {{ weather.time | date:'HH:mm' }}
+    </div>
+
+    <div class="temperature">
+      {{ weather.temperature }}°C
+    </div>
+
+  </div>
+
+</div>
+
+</div>

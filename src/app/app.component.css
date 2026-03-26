@@ -1,0 +1,207 @@
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: #0f1117;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* CENTRADO REAL */
+.container {
+  max-width: 1400px;
+  margin: 0 auto;  
+  padding: 60px 40px;
+}
+
+/* Título */
+h1 {
+  text-align: center;
+  color: #c084fc;
+  margin-bottom: 60px;
+
+}
+
+/* 🧊 Card más clara que el fondo */
+.card {
+  background: #1a1d26;
+  padding: 35px;
+  border-radius: 18px;
+  border: 1px solid #2b2f3a;
+  transition: 0.3s ease;
+}
+
+/* Hover SOLO en el borde */
+.card:hover {
+  border: 1px solid #a855f7;
+  box-shadow: 0 0 15px rgba(168, 85, 247, 0.3);
+}
+
+
+/* Inputs */
+input {
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 18px;
+  background: #18181b;
+  border: 1px solid #333;
+  border-radius: 10px;
+  color: white;
+  outline: none;
+  transition: 0.3s;
+}
+
+input:focus {
+  border-color: #a855f7;
+  box-shadow: 0 0 10px rgba(168, 85, 247, 0.5);
+}
+
+/* Botón */
+button {
+  width: 100%;
+  padding: 14px;
+  background: transparent;
+  color: #c084fc;
+  border: 2px solid #a855f7;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: bold;
+  letter-spacing: 1px;
+  transition: 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ✨ Glow animado botón */
+button:hover {
+  background: #a855f7;
+  color: white;
+  box-shadow:
+    0 0 5px #a855f7,
+    0 0 15px #a855f7,
+    0 0 30px #9333ea;
+  transform: translateY(-2px);
+}
+/* Contenedor centrado correctamente */
+.container {
+  width: 100%;
+  max-width: 600px;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+/* Fade elegante */
+.fade-in {
+  animation: fadeSmooth 0.5s ease;
+}
+
+@keyframes fadeSmooth {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+h2 {
+  color: #c084fc;
+  margin-bottom: 20px;
+  text-align: center;
+}
+/* PANEL GENERAL */
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 60px;
+}
+
+/* BOTÓN LOGOUT */
+.top-bar {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.logout-btn {
+  width: auto;
+  padding: 10px 20px;
+  background: transparent;
+  border: 2px solid #ff4d6d;
+  color: #ff4d6d;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.logout-btn:hover {
+  background: #ff4d6d;
+  color: white;
+  box-shadow: 0 0 15px #ff4d6d;
+}
+
+/* GRID 3 COLUMNAS */
+.users-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 320px);
+  gap: 40px;
+  justify-content: center; 
+}
+
+/* Responsive */
+@media (max-width: 1100px) {
+  .users-grid {
+    grid-template-columns: repeat(2, minmax(280px, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .users-grid {
+    grid-template-columns: 1fr;
+  }
+}
+/* Fade real */
+.fade-in {
+  animation: fadeSmooth 0.6s ease forwards;
+}
+
+@keyframes fadeSmooth {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.new-user {
+  max-width: 700px;
+  width: 100%;
+  margin: 0 auto;  /* solo esta centrada */
+}
+.button-group {
+  display: flex;
+  gap: 15px;
+  margin-top: 10px;
+}
+
+.button-group button {
+  flex: 1;
+}
+
+/* Botón eliminar */
+.delete-btn {
+  border: 2px solid #ff4d6d;
+  color: #ff4d6d;
+  background: transparent;
+}
+
+.delete-btn:hover {
+  background: #ff4d6d;
+  color: white;
+  box-shadow: 0 0 15px rgba(255, 77, 109, 0.5);
+}

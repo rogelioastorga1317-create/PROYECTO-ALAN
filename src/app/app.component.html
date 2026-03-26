@@ -1,0 +1,56 @@
+
+<div class="container">
+
+  <h1>Panel de Usuarios</h1>
+
+  <!-- LOGIN -->
+  <div *ngIf="!accessGranted" class="card login-card fade-in">
+    <h2>Acceso</h2>
+    <input [(ngModel)]="passwordInput" type="password" placeholder="Ingrese contraseña">
+    <button (click)="checkPassword()">Ingresar</button>
+  </div>
+
+  <!-- PANEL -->
+  <div *ngIf="accessGranted" class="panel fade-in">
+
+    <div class="top-bar">
+      <button class="logout-btn" (click)="logout()">Cerrar Sesión</button>
+    </div>
+
+    <!-- NUEVO USUARIO -->
+    <div class="card new-user">
+      <h2>Nuevo Usuario</h2>
+
+      <input [(ngModel)]="newUser.first_name" placeholder="Nombre">
+      <input [(ngModel)]="newUser.last_name" placeholder="Apellido">
+      <input [(ngModel)]="newUser.age" type="number" placeholder="Edad">
+
+      <button (click)="addUser()">Agregar Usuario</button>
+    </div>
+
+    <!-- GRID USUARIOS -->
+    <div class="users-grid">
+      <div *ngFor="let user of users"
+           class="card user-card">
+
+        <input [(ngModel)]="user.first_name">
+        <input [(ngModel)]="user.last_name">
+        <input [(ngModel)]="user.age" type="number">
+
+        <div class="button-group">
+          <button (click)="updateUser(user)">
+            Guardar
+          </button>
+
+          <button class="delete-btn" (click)="deleteUser(user)">
+            Eliminar
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+</div>
+<app-weather *ngIf="accessGranted"></app-weather>
